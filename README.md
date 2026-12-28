@@ -7,7 +7,7 @@ results in an interactive dashboard. Everything runs free on a MacBook.
 ## Status
 
 - [x] Step 1: Mac setup and repo
-- [ ] Step 2: Download price data
+- [x] Step 2: Download price data
 - [ ] Step 3: Load and clean with DuckDB and dbt
 - [ ] Step 4: First dashboard
 - [ ] Step 5: Automate with Dagster
@@ -38,8 +38,14 @@ results in an interactive dashboard. Everything runs free on a MacBook.
    `python3.11 -m venv .venv && source .venv/bin/activate`
 3. Install the libraries:
    `python -m pip install -r requirements.txt`
+4. Download prices:
+   `python -m src.ingest.prices`
 
 ## Progress Log
 
 **Step 1:** Set up the development environment, project folder structure,
 virtual environment and Git workflow.
+**Step 2:** Built an incremental download script for 10 years of daily S&P 500
+prices (about 1.5 million rows from 503 companies), saved as Parquet files
+partitioned by year and month. Reruns only fetch new days. Added a pytest check
+for the ticker list.
