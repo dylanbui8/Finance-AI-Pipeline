@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Project data and models: too big for GitHub
+# The / at the start means "only the folder at the top of the project",
+# so src/models and dbt/models (your code) are still saved.
+/data/
+/models/
+*.duckdb
+*.parquet
+*.gguf
+*.safetensors
+
+# Mac junk files
+.DS_Store
