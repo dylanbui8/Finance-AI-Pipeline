@@ -5,3 +5,4 @@ pyarrow
 lxml
 pytest
 requests
+dbt-duckdb

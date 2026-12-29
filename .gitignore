@@ -233,3 +233,7 @@ __marimo__/
 
 # Mac junk files
 .DS_Store
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+logs/
