@@ -8,7 +8,7 @@ results in an interactive dashboard. Everything runs free on a MacBook.
 
 - [x] Step 1: Mac setup and repo
 - [x] Step 2: Download price data
-- [ ] Step 3: Load and clean with DuckDB and dbt
+- [x] Step 3: Load and clean with DuckDB and dbt
 - [ ] Step 4: First dashboard
 - [ ] Step 5: Automate with Dagster
 - [ ] Step 6: Anomaly detection model
@@ -17,6 +17,13 @@ results in an interactive dashboard. Everything runs free on a MacBook.
 - [ ] Step 9: Volatility forecasting
 - [ ] Step 10: Full dashboard and model monitoring
 - [ ] Step 11: Airflow version, case study and cloud diagram
+
+## Architecture
+
+### dbt lineage
+Raw price files flow through staging, intermediate and mart models:
+
+![dbt lineage graph](docs/images/dbt_lineage.png)
 
 ## Tech Stack
 
@@ -40,6 +47,8 @@ results in an interactive dashboard. Everything runs free on a MacBook.
    `python -m pip install -r requirements.txt`
 4. Download prices:
    `python -m src.ingest.prices`
+5. Build and test the clean tables:
+   `cd dbt && dbt build`
 
 ## Progress Log
 
@@ -49,3 +58,6 @@ virtual environment and Git workflow.
 prices (about 1.5 million rows from 503 companies), saved as Parquet files
 partitioned by year and month. Reruns only fetch new days. Added a pytest check
 for the ticker list.
+**Step 3:** Built a dbt project on DuckDB with staging, intermediate and mart
+models. Added moving averages, volatility and volume z-scores, plus data tests
+for unique keys, missing values and impossible prices. All tests pass.
